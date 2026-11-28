@@ -125,7 +125,7 @@ export const open_source_projects: TProject[] = [
             "A small WordPress plugin for managing URL redirects, used in production on paystubhero.com. It stores them in WordPress's native options table, so it needs no extra database tables.",
         start_date: "Dec 2024",
         end_date: "Jan 2025",
-        resume: true,
+        resume: false,
         priority: 80,
     },
     {
