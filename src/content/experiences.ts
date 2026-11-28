@@ -1,6 +1,6 @@
 import type { TExperience } from "@/types/content";
 
-import { finnext_start } from "@/content/information";
+import { development_start, finnext_start } from "@/content/information";
 import { dateCountYearsSince } from "@/lib/dates";
 
 export const experiences: TExperience[] = [
@@ -14,7 +14,7 @@ export const experiences: TExperience[] = [
                 title: "Software Engineer (Contract)",
                 start_date: finnext_start,
                 description: [
-                    `Finnext is a software agency, and my main work is its client [paystubhero.com](https://paystubhero.com), a SaaS that generates US and Canadian paystubs, W-2, 1099, and other tax and business documents. As the sole developer alongside one designer, I built it from the first line of code, launched it in ${finnext_start.split(" ")[1]}, and maintain it in production: **839K+ customers**, a **4.7-star Google rating**, **5,000+ documents a month**, **~201K lines of code** across **4,500+ commits**, with Redis queues on Horizon and S3 storage.
+                    `Finnext is a design and software agency, and my main work is its client [paystubhero.com](https://paystubhero.com), a SaaS that generates US and Canadian paystubs, W-2, 1099, and other tax and business documents. As the sole developer alongside one designer, I built it from the first line of code, launched it in ${finnext_start.split(" ")[1]}, and maintain it in production: **839K+ customers**, a **4.7-star Google rating**, **5,000+ documents a month**, **~201K lines of code** across **4,500+ commits**, with Redis queues on Horizon and S3 storage.
   - Made Stripe order fulfillment (Laravel Cashier) run **exactly once** with an atomic database claim, so webhook and thank-you page races can't double-fulfill an order and failed email deliveries retry safely.
   - Sped up PDF generation by keeping one headless Chrome process warm and reusing it across orders instead of launching a browser per document, with mPDF templates and multi-document merging.
   - Integrated Google Ads, Facebook Pixel and Conversions API, TikTok Ads, Klaviyo, and Google Tag Manager for marketing and conversion tracking.`,
@@ -61,7 +61,4 @@ export const experiences: TExperience[] = [
     },
 ];
 
-export const getExperienceYears = (): number => {
-    const starts = experiences.flatMap(e => e.positions.map(position => position.start_date));
-    return Math.max(...starts.map(dateCountYearsSince));
-};
+export const getExperienceYears = (): number => dateCountYearsSince(development_start);
