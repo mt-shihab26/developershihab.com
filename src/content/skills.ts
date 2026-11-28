@@ -157,6 +157,11 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 icon: Git,
             },
             {
+                title: "GitHub Actions",
+                href: "https://github.com/features/actions",
+                level: "Intermediate",
+            },
+            {
                 title: "Neovim",
                 href: "https://neovim.io",
                 level: "Intermediate",

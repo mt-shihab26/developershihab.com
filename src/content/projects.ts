@@ -87,7 +87,7 @@ export const personal_projects: TProject[] = [
         description:
             "A task management application built from scratch in plain PHP and structured like a small PHP framework, with its own routing, dependency-injection container, database/model layer, validation, and session-based authentication.",
         start_date: "Aug 2026",
-        resume: true,
+        resume: false,
         priority: 100,
     },
     {
@@ -137,7 +137,7 @@ export const open_source_projects: TProject[] = [
         description:
             "Free browser-based tools like a QR code generator, password generator, and unit converter. No sign-up required.",
         start_date: "Apr 2025",
-        resume: true,
+        resume: false,
         priority: 70,
     },
 ];
