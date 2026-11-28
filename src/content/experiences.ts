@@ -17,8 +17,8 @@ export const experiences: TExperience[] = [
                     `Finnext is a software agency, and my main work is its client [paystubhero.com](https://paystubhero.com), a SaaS that generates US and Canadian paystubs, W-2, 1099, and other tax and business documents. As the sole developer alongside one designer, I built it from the first line of code, launched it in ${finnext_start.split(" ")[1]}, and maintain it in production: **5,000+ documents a month**, **~201K lines of code** across **4,500+ commits**, with Stripe checkout via Laravel Cashier, PDF rendering with headless Chrome and mPDF, Redis queues on Horizon, and S3 storage.`,
                     "Built [lucidmargins.com](https://lucidmargins.com) on Laravel and React: QuickBooks Online sync, **51 KPIs** tracked against targets, PDF and Excel reporting, and an AI finance assistant built on the Laravel AI SDK.",
                     "Built [practicescope.com](https://practicescope.com) in Go and PocketBase. AI extracts **50+ fields** from P&L statements and tax returns and benchmarks **30+ metrics** for dentists buying a practice.",
+                    "Manage **10+ DigitalOcean servers** for Finnext and its clients, with **zero-downtime Laravel deployments**, security and package upgrades, and maintenance.",
                     "Built and maintain custom WordPress plugins and websites for Finnext clients, including Quick Redirect Manager, a URL redirect plugin that runs in production on paystubhero.com.",
-                    "Manage **10+ DigitalOcean servers** for Finnext and its clients, covering setup, deployments, security and package upgrades, and maintenance.",
                 ],
                 skills: [
                     "PHP",

@@ -27,7 +27,7 @@ export const professional_projects: TProject[] = [
             "mPDF",
         ],
         description:
-            "A SaaS application that generates paystubs, W-2, W-9, 1099-NEC, 1099-MISC, Schedule C, offer letters, invoices, and other financial documents. Documents are rendered to PDF with headless Chrome and mPDF, and payments go through Stripe.",
+            "A SaaS application that generates paystubs, W-2, W-9, 1099-NEC, 1099-MISC, Schedule C, offer letters, invoices, and other financial documents.",
         start_date: "May 2023",
         resume: true,
         priority: 100,
