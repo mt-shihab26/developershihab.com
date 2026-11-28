@@ -14,12 +14,11 @@ export const experiences: TExperience[] = [
                 title: "Software Engineer (Contract)",
                 start_date: finnext_start,
                 description: [
-                    `Finnext is a software agency. My main work is its client [paystubhero.com](https://paystubhero.com), a SaaS for paystubs and tax forms, which I have built and maintained as the sole developer, alongside one designer, since launch in ${finnext_start.split(" ")[1]}.`,
-                    "Maintain PaystubHero in production, shipping new features and fixes for a platform that generates **5,000+ financial documents a month**.",
+                    `Finnext is a software agency, and my main work is its client [paystubhero.com](https://paystubhero.com), a SaaS that generates US and Canadian paystubs, W-2, 1099, and other tax and business documents. As the sole developer alongside one designer, I built it from the first line of code, launched it in ${finnext_start.split(" ")[1]}, and maintain it in production: **5,000+ documents a month**, **~201K lines of code** across **4,500+ commits**, with Stripe checkout via Laravel Cashier, PDF rendering with headless Chrome and mPDF, Redis queues on Horizon, and S3 storage.`,
                     "Built [lucidmargins.com](https://lucidmargins.com) on Laravel and React: QuickBooks Online sync, **51 KPIs** tracked against targets, PDF and Excel reporting, and an AI finance assistant built on the Laravel AI SDK.",
                     "Built [practicescope.com](https://practicescope.com) in Go and PocketBase. AI extracts **50+ fields** from P&L statements and tax returns and benchmarks **30+ metrics** for dentists buying a practice.",
-                    "Own features end to end: database design, APIs, React UIs with Inertia.js, Stripe payments, and cloud deployment.",
-                    "Built and maintain custom WordPress plugins and client websites, including Quick Redirect Manager, which runs in production on paystubhero.com.",
+                    "Built and maintain custom WordPress plugins and websites for Finnext clients, including Quick Redirect Manager, a URL redirect plugin that runs in production on paystubhero.com.",
+                    "Manage **10+ DigitalOcean servers** for Finnext and its clients, covering setup, deployments, security and package upgrades, and maintenance.",
                 ],
                 skills: [
                     "PHP",
@@ -32,6 +31,7 @@ export const experiences: TExperience[] = [
                     "Tailwind CSS",
                     "shadcn/ui",
                     "Go",
+                    "DigitalOcean",
                 ],
             },
         ],

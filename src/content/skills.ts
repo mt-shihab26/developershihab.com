@@ -177,9 +177,8 @@ export const skills: { label: string; items: TSkill[] }[] = [
             {
                 title: "DigitalOcean",
                 href: "https://digitalocean.com",
-                level: "Basic",
+                level: "Intermediate",
                 icon: DigitalOcean,
-                resume_disable: true,
             },
             {
                 title: "OpenAI API",
