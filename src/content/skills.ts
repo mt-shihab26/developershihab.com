@@ -40,7 +40,6 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 since: development_start,
                 level: "Advanced",
                 icon: TypeScript,
-                resume_title: "JS/TS",
             },
             {
                 title: "JavaScript",
@@ -48,7 +47,6 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 since: development_start,
                 level: "Advanced",
                 icon: JavaScript,
-                resume_disable: true,
             },
             {
                 title: "PHP",
@@ -96,7 +94,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 icon: InertiaIcon,
             },
             {
-                title: "TailwindCSS",
+                title: "Tailwind CSS",
                 href: "https://tailwindcss.com/",
                 since: "May 2023",
                 level: "Advanced",
@@ -194,6 +192,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 href: "https://developers.facebook.com",
                 level: "Basic",
                 icon: Facebook,
+                resume_disable: true,
             },
         ],
     },

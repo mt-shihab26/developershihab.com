@@ -1,32 +1,29 @@
+import { contributions } from "@/content/contributions";
 import { getExperienceYears } from "@/content/experiences";
 
 import { Heading } from "./heading";
 
 export const Summary = () => {
+    const mergedPrs = contributions.reduce((count, group) => count + group.prs.length, 0);
+
     return (
         <section>
             <Heading>Summary</Heading>
             <div className="space-y-1.5">
                 <div>
-                    I am a <span className="font-semibold">Software Engineer</span> with{" "}
+                    <span className="font-semibold">Software Engineer</span> with{" "}
                     <span className="font-semibold">{getExperienceYears()}+ years of professional experience</span> in{" "}
-                    <span className="font-semibold">full-stack web development</span>. Most of that time has gone into
-                    building web applications from the first line of code and then keeping them running in production
-                    for real, paying users.
-                </div>
-                <div>
-                    I work mainly with{" "}
+                    <span className="font-semibold">full-stack web development</span>, building SaaS products from the
+                    first commit and running them in production for paying customers. I work mainly with{" "}
                     <span className="font-semibold">
-                        PHP, Laravel, JavaScript/TypeScript, React, TailwindCSS, and WordPress
-                    </span>
-                    . I usually handle a feature from start to finish, from the database schema and API to the UI and{" "}
-                    cloud deployment, and I care about shipping quickly without leaving messy code behind. I can build
-                    web applications with AI coding agents like Claude Code, Codex, etc.
+                        PHP, Laravel, JavaScript/TypeScript, React, Tailwind CSS, and WordPress
+                    </span>{" "}
+                    and own features end to end, from the database schema and API to the UI and cloud deployment. I
+                    also build with AI coding agents such as Claude Code and Codex.
                 </div>
                 <div>
-                    I got into programming through competitive problem-solving and have solved{" "}
-                    <span className="font-semibold">1,000+ problems</span> on online judges such as Codeforces, LightOJ,
-                    and LeetCode (
+                    I started through competitive programming and have solved{" "}
+                    <span className="font-semibold">1,000+ problems</span> on Codeforces, LightOJ, and LeetCode (
                     <a
                         href="https://github.com/mt-shihab26/problem_library"
                         target="_blank"
@@ -35,8 +32,8 @@ export const Summary = () => {
                     >
                         github.com/mt-shihab26/problem_library
                     </a>
-                    ). I have also contributed fixes and features to Laravel's open source repositories, and I like
-                    learning new tools by building small projects with them.
+                    ), and I have had <span className="font-semibold">{mergedPrs} pull requests merged</span> into
+                    Laravel's open source repositories.
                 </div>
             </div>
         </section>

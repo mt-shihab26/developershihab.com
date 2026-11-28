@@ -25,13 +25,12 @@ export const educations: TEducation[] = [
         },
         positions: [
             {
-                title: "Diploma in Engineering, Computer Science",
+                title: "Diploma in Engineering (Computer Technology)",
                 start_date: "Dec 2021",
-                end_date: "Aug 2025",
+                end_date: "Feb 2025",
                 description: [
                     "Learned programming in C, then moved on to data structures, algorithms, and web development",
-                    "Competed in contests and solved 1,000+ problems on Codeforces, LightOJ, LeetCode",
-                    "Active member of the competitive programming community, practicing and learning with other students",
+                    "Competed in programming contests as an active member of the campus competitive programming community",
                 ],
             },
         ],

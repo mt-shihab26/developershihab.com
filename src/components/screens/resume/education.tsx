@@ -10,7 +10,7 @@ export const Education = () => {
             <Heading>Education</Heading>
             <div className="space-y-2">
                 {educations.map((edu, index) => (
-                    <div key={index} className="border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700">
+                    <div key={index} className="break-inside-avoid border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700">
                         <a
                             href={edu.institution.link}
                             target="_blank"
@@ -24,7 +24,7 @@ export const Education = () => {
                                 <p>{position.title}</p>
                                 <p>
                                     {dateFormatRange(position.start_date, position.end_date)}
-                                    <span className="ml-1.5">
+                                    <span className="ml-1.5 whitespace-nowrap">
                                         {separator} {dateFormatDuration(position.start_date, position.end_date)}
                                     </span>
                                 </p>
