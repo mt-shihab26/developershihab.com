@@ -23,7 +23,7 @@ import {
 
 import type { TSkill } from "@/types/content";
 
-import { development_start } from "@/content/information";
+import { finnext_start } from "@/content/information";
 import { dateFormatYearCount, dateCountYearsSince } from "@/lib/dates";
 
 import InertiaIcon from "@/components/icons/inertia-icon.astro";
@@ -37,14 +37,14 @@ export const skills: { label: string; items: TSkill[] }[] = [
             {
                 title: "TypeScript",
                 href: "https://www.typescriptlang.org",
-                since: development_start,
+                since: finnext_start,
                 level: "Advanced",
                 icon: TypeScript,
             },
             {
                 title: "JavaScript",
                 href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-                since: development_start,
+                since: finnext_start,
                 level: "Advanced",
                 icon: JavaScript,
             },
@@ -166,6 +166,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 href: "https://neovim.io",
                 level: "Intermediate",
                 icon: NeoVim,
+                resume_disable: true,
             },
             {
                 title: "Stripe",

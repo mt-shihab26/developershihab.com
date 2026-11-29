@@ -25,10 +25,15 @@ export const Education = () => {
                                 <p>
                                     <span className="whitespace-nowrap">
                                         {dateFormatRange(position.start_date, position.end_date)}
-                                    </span>{" "}
-                                    <span className="whitespace-nowrap">
-                                        ({dateFormatDuration(position.start_date, position.end_date)})
                                     </span>
+                                    {position.end_date && (
+                                        <>
+                                            {" "}
+                                            <span className="whitespace-nowrap">
+                                                ({dateFormatDuration(position.start_date, position.end_date)})
+                                            </span>
+                                        </>
+                                    )}
                                 </p>
                                 {position.description && (
                                     <ul className="list-disc pl-3">
