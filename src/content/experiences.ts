@@ -17,7 +17,7 @@ export const experiences: TExperience[] = [
                     `Sole engineer, with one designer, of [paystubhero.com](https://paystubhero.com), a SaaS for US and Canadian paystubs, W-2, 1099, and other tax documents, built from the first commit and launched in ${finnext_start.split(" ")[1]}.
   - Run it in production with a **4.7-star Google rating** and **5,000+ documents a month**, across **~201K lines of code** and **4,500+ commits**, on Redis queues with Horizon and S3 storage.
   - Made Stripe order fulfillment (Laravel Cashier) run **exactly once** with an atomic database claim, so webhook and thank-you page races can't double-fulfill an order and failed email deliveries retry safely.
-  - Cut PDF generation from **~5s to milliseconds** by keeping one headless Chrome process warm and reusing it across orders instead of launching a browser per document.
+  - Cut PDF generation from **~5s to ~800ms** per document by keeping one headless Chrome process warm and reusing it across orders instead of launching a browser per document.
   - Built the admin panel for orders, customers, and coupons, including marketing and conversion tracking integrations for Google Ads, Facebook Pixel and Conversions API, TikTok Ads, Klaviyo, and Google Tag Manager.`,
                     "Built [lucidmargins.com](https://lucidmargins.com) on Laravel and React: QuickBooks Online sync, **51 KPIs** tracked against targets, PDF and Excel reporting, and an AI finance assistant built on the Laravel AI SDK.",
                     "Built [practicescope.com](https://practicescope.com) in Go and PocketBase. AI extracts **50+ fields** from P&L statements and tax returns and benchmarks **30+ metrics** for dentists buying a practice.",
