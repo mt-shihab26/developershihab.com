@@ -10,5 +10,6 @@ export default defineConfig({
     output: "static",
     compressHTML: true,
     integrations: [react(), mdx(), sitemap()],
+    server: { port: 5000 },
     vite: { plugins: [tailwindcss()] },
 });
