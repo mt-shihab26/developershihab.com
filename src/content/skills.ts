@@ -23,7 +23,7 @@ import {
 
 import type { TSkill } from "@/types/content";
 
-import { finnext_start } from "@/content/information";
+import { development_start, finnext_start } from "@/content/information";
 import { dateFormatYearCount, dateCountYearsSince } from "@/lib/dates";
 
 import InertiaIcon from "@/components/icons/inertia-icon.astro";
@@ -44,7 +44,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
             {
                 title: "JavaScript",
                 href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-                since: finnext_start,
+                since: development_start,
                 level: "Advanced",
                 icon: JavaScript,
             },

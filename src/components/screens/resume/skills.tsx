@@ -1,4 +1,5 @@
 import { skills } from "@/content/skills";
+import { dateCountYearsSince, dateFormatYearCount } from "@/lib/dates";
 import { separator } from "@/lib/utils";
 
 import { Heading } from "./heading";
@@ -16,7 +17,14 @@ export const Skills = () => {
                                 .filter(skill => !skill.resume_disable)
                                 .map((skill, index, list) => (
                                     <span key={index}>
-                                        <span className="whitespace-nowrap">{skill.resume_title ?? skill.title}</span>
+                                        <span className="whitespace-nowrap">
+                                            {skill.resume_title ?? skill.title}
+                                            {skill.since && (
+                                                <span className="ml-1 text-[10px]">
+                                                    ({dateFormatYearCount(dateCountYearsSince(skill.since))})
+                                                </span>
+                                            )}
+                                        </span>
                                         {index < list.length - 1 && ` ${separator} `}
                                     </span>
                                 ))}
