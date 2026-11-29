@@ -14,22 +14,30 @@ export const experiences: TExperience[] = [
                 title: "Software Engineer (Contract)",
                 start_date: finnext_start,
                 description: [
-                    `Built [paystubhero.com](https://paystubhero.com) as the only developer, working with one designer. The platform generates 5,000+ financial documents a month, and I have maintained it since launch in ${finnext_start.split(" ")[1]}.`,
-                    "Built [lucidmargins.com](https://lucidmargins.com), a financial analysis platform that turns QuickBooks Online data into 51 KPIs, live reports, and an AI finance assistant.",
-                    "Built [practicescope.com](https://practicescope.com), an AI-powered platform for dental practice acquisitions that benchmarks 30+ financial metrics and generates personalized acquisition reports.",
-                    "Handled features from start to finish, from database design and API development to the React UI and cloud deployment.",
-                    "Built and maintained custom WordPress plugins and client websites, including Quick Redirect Manager, a URL redirect plugin used in production on paystubhero.com.",
+                    `Sole engineer, with one designer, of [paystubhero.com](https://paystubhero.com), a SaaS for US and Canadian paystubs, W-2, 1099, and other tax documents, built from the first commit and launched in ${finnext_start.split(" ")[1]}.
+  - Run it in production with a **4.7-star Google rating** and **5,000+ documents a month**, across **~201K lines of code** and **4,500+ commits**, on Redis queues with Horizon and S3 storage.
+  - Made Stripe order fulfillment (Laravel Cashier) run **exactly once** with an atomic database claim, so webhook and thank-you page races can't double-fulfill an order and failed email deliveries retry safely.
+  - Cut PDF generation from **~5s to ~800ms** per document by keeping one headless Chrome process warm and reusing it across orders instead of launching a browser per document.
+  - Built the admin panel for orders, customers, and coupons, including marketing and conversion tracking integrations for Google Ads, Facebook Pixel and Conversions API, TikTok Ads, Klaviyo, and Google Tag Manager.`,
+                    "Built [lucidmargins.com](https://lucidmargins.com) on Laravel and React: QuickBooks Online sync, **51 KPIs** tracked against targets, PDF and Excel reporting, and an AI finance assistant built on the Laravel AI SDK.",
+                    "Built [practicescope.com](https://practicescope.com) in Go and PocketBase. AI extracts **50+ fields** from P&L statements and tax returns and benchmarks **30+ metrics** for dentists buying a practice.",
+                    "Manage **10+ DigitalOcean servers** for Finnext and its clients, with **zero-downtime Laravel deployments** through GitHub Actions, security and package upgrades, and maintenance.",
+                    "Built and maintain custom WordPress plugins and websites for Finnext clients, including Quick Redirect Manager, a URL redirect plugin that runs in production on paystubhero.com.",
                 ],
                 skills: [
                     "PHP",
                     "Laravel",
                     "WordPress",
-                    "JS/TS",
+                    "JavaScript",
+                    "TypeScript",
                     "React",
                     "Inertia.js",
-                    "TailwindCSS",
+                    "Tailwind CSS",
                     "shadcn/ui",
                     "Go",
+                    "DigitalOcean",
+                    "GitHub Actions",
+                    "Stripe",
                 ],
             },
         ],
@@ -45,17 +53,13 @@ export const experiences: TExperience[] = [
                 start_date: "Jun 2024",
                 end_date: "Sep 2024",
                 description: [
-                    "Contributed to internal company projects as part of the development team.",
                     "Designed and built a custom web application in PHP using the MVC pattern.",
                     "Built a Laravel e-commerce platform with an admin panel for products and orders.",
                 ],
-                skills: ["PHP", "Laravel", "TailwindCSS", "MySQL"],
+                skills: ["PHP", "Laravel", "Tailwind CSS", "MySQL"],
             },
         ],
     },
 ];
 
-export const getExperienceYears = (): number => {
-    const starts = experiences.flatMap(e => e.positions.map(position => position.start_date));
-    return Math.max(...starts.map(dateCountYearsSince));
-};
+export const getExperienceYears = (): number => dateCountYearsSince(finnext_start);

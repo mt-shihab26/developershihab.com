@@ -11,9 +11,8 @@ export const educations: TEducation[] = [
                 title: "B.Sc. in Computer Science and Engineering",
                 start_date: "May 2025",
                 description: [
-                    "Studying full-time while working part-time as a contract software engineer at Finnext",
                     "Coursework in algorithms, operating systems, databases, computer networks, and software engineering",
-                    "Learning graphics programming with OpenGL and building a toy game engine",
+                    "Learning graphics programming with OpenGL and building a toy [game engine](https://github.com/mt-shihab26/engine)",
                 ],
             },
         ],
@@ -25,13 +24,12 @@ export const educations: TEducation[] = [
         },
         positions: [
             {
-                title: "Diploma in Engineering, Computer Science",
+                title: "Diploma in Engineering (Computer Technology)",
                 start_date: "Dec 2021",
-                end_date: "Aug 2025",
+                end_date: "Feb 2025",
                 description: [
                     "Learned programming in C, then moved on to data structures, algorithms, and web development",
-                    "Competed in contests and solved 1,000+ problems on Codeforces, LightOJ, LeetCode",
-                    "Active member of the competitive programming community, practicing and learning with other students",
+                    "Competed in programming contests as an active member of the campus competitive programming community",
                 ],
             },
         ],

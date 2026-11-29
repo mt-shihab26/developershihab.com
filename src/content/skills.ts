@@ -23,7 +23,7 @@ import {
 
 import type { TSkill } from "@/types/content";
 
-import { development_start } from "@/content/information";
+import { development_start, finnext_start } from "@/content/information";
 import { dateFormatYearCount, dateCountYearsSince } from "@/lib/dates";
 
 import InertiaIcon from "@/components/icons/inertia-icon.astro";
@@ -37,10 +37,9 @@ export const skills: { label: string; items: TSkill[] }[] = [
             {
                 title: "TypeScript",
                 href: "https://www.typescriptlang.org",
-                since: development_start,
+                since: finnext_start,
                 level: "Advanced",
                 icon: TypeScript,
-                resume_title: "JS/TS",
             },
             {
                 title: "JavaScript",
@@ -48,7 +47,6 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 since: development_start,
                 level: "Advanced",
                 icon: JavaScript,
-                resume_disable: true,
             },
             {
                 title: "PHP",
@@ -96,7 +94,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 icon: InertiaIcon,
             },
             {
-                title: "TailwindCSS",
+                title: "Tailwind CSS",
                 href: "https://tailwindcss.com/",
                 since: "May 2023",
                 level: "Advanced",
@@ -159,10 +157,16 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 icon: Git,
             },
             {
+                title: "GitHub Actions",
+                href: "https://github.com/features/actions",
+                level: "Intermediate",
+            },
+            {
                 title: "Neovim",
                 href: "https://neovim.io",
                 level: "Intermediate",
                 icon: NeoVim,
+                resume_disable: true,
             },
             {
                 title: "Stripe",
@@ -179,9 +183,8 @@ export const skills: { label: string; items: TSkill[] }[] = [
             {
                 title: "DigitalOcean",
                 href: "https://digitalocean.com",
-                level: "Basic",
+                level: "Intermediate",
                 icon: DigitalOcean,
-                resume_disable: true,
             },
             {
                 title: "OpenAI API",
@@ -194,6 +197,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 href: "https://developers.facebook.com",
                 level: "Basic",
                 icon: Facebook,
+                resume_disable: true,
             },
         ],
     },

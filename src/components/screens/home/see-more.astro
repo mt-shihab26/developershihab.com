@@ -18,7 +18,7 @@ const id = `see-more-${Math.random().toString(36).slice(2, 10)}`;
     <input type="checkbox" id={id} class="peer sr-only" checked={open} />
 
     <div class="hidden peer-checked:block">
-        <div class="ml-7 text-sm leading-7">
+        <div class="ml-7 text-sm leading-7 [&_ul_ul]:ml-6 [&_ul_ul]:list-[circle]">
             {items.map(item => (
                 <div set:html={markdownToHtml(`- ♦ ${item}`)} />
             ))}
