@@ -1,6 +1,6 @@
 import { educations } from "@/content/educations";
 import { dateFormatDuration, dateFormatRange } from "@/lib/dates";
-import { separator, markdownToHtml } from "@/lib/utils";
+import { markdownToHtml } from "@/lib/utils";
 
 import { Heading } from "./heading";
 
@@ -23,9 +23,11 @@ export const Education = () => {
                             <div key={i} className="mt-0.5">
                                 <p>{position.title}</p>
                                 <p>
-                                    {dateFormatRange(position.start_date, position.end_date)}
-                                    <span className="ml-1.5 whitespace-nowrap">
-                                        {separator} {dateFormatDuration(position.start_date, position.end_date)}
+                                    <span className="whitespace-nowrap">
+                                        {dateFormatRange(position.start_date, position.end_date)}
+                                    </span>{" "}
+                                    <span className="whitespace-nowrap">
+                                        ({dateFormatDuration(position.start_date, position.end_date)})
                                     </span>
                                 </p>
                                 {position.description && (

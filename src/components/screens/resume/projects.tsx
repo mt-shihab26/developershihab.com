@@ -25,7 +25,7 @@ const ProjectCard = ({ project, caseStudy }: { project: TProject; caseStudy?: st
                 )}
             </div>
         </div>
-        <div className="relative mt-1 space-y-0.5 pl-1 before:absolute before:inset-y-2 before:left-3 before:w-px before:bg-gray-200 dark:before:bg-gray-700">
+        <div className="relative mt-1 space-y-0.5 pl-1 before:absolute before:inset-y-2 before:left-2 before:w-px before:bg-gray-200 dark:before:bg-gray-700">
             {project.source && (
                 <a
                     href={project.source}
@@ -61,7 +61,7 @@ const ProjectGroup = ({ title, projects }: { title: string; projects: TProject[]
     if (projects.length === 0) return null;
     return (
         <div className="space-y-1">
-            <h3 className="font-semibold tracking-wide uppercase">{title}</h3>
+            <h3 className="break-after-avoid font-semibold tracking-wide uppercase">{title}</h3>
             {projects.map((project, index) => (
                 <ProjectCard
                     key={index}

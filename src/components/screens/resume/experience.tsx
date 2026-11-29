@@ -13,7 +13,7 @@ export const Experience = () => {
             {experiences.map((e, index) => (
                 <div key={index} className="border-b border-gray-200 pb-3 last:border-b-0 dark:border-gray-700">
                     <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-gray-400 dark:bg-gray-500" />
+                        <span className="ml-2 h-2 w-2 rounded-full bg-gray-400 dark:bg-gray-500" />
                         <a
                             href={e.company.link}
                             target="_blank"
@@ -33,8 +33,8 @@ export const Experience = () => {
                                 </div>
 
                                 <span className="block pt-0.5 pb-1 pl-7">
-                                    {dateFormatRange(position.start_date, position.end_date)}
-                                    <span className="ml-1.5 whitespace-nowrap">
+                                    {dateFormatRange(position.start_date, position.end_date)}{" "}
+                                    <span className="whitespace-nowrap">
                                         {separator} {dateFormatDuration(position.start_date, position.end_date)}
                                     </span>
                                 </span>
