@@ -11,9 +11,8 @@ export const educations: TEducation[] = [
                 title: "B.Sc. in Computer Science and Engineering",
                 start_date: "May 2025",
                 description: [
-                    "Studying full-time while working part-time as a contract software engineer at Finnext",
                     "Coursework in algorithms, operating systems, databases, computer networks, and software engineering",
-                    "Learning graphics programming with OpenGL and building a toy game engine",
+                    "Learning graphics programming with OpenGL and building a toy [game engine](https://github.com/mt-shihab26/engine)",
                 ],
             },
         ],
