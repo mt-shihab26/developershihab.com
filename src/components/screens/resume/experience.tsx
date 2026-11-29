@@ -39,7 +39,7 @@ export const Experience = () => {
                                     </span>
                                 </span>
 
-                                <ul className="ml-7 list-disc [&_ul]:list-[circle] [&_ul]:pl-4">
+                                <ul className="ml-7 list-disc [&_strong]:font-semibold [&_ul]:list-[circle] [&_ul]:pl-4">
                                     {position.description.map((desc, i) => (
                                         <li
                                             key={i}
