@@ -71,9 +71,9 @@ export const personal_projects: TProject[] = [
         name: "Pingr",
         source: "https://github.com/mt-shihab26/pingr",
         preview: "https://pingr.developershihab.com",
-        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "shadcn/ui"],
+        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Laravel Reverb", "Tailwind CSS", "shadcn/ui"],
         description:
-            "An uptime monitoring app in active development, built with Laravel and React. It has team accounts with invitations, monitored targets with uptime history, and public status pages.",
+            "An uptime monitoring app with public status pages, built with Laravel and React. Queued jobs check sites on a schedule, a live dashboard updates over Reverb, and teams get alerts by email, Slack, or webhook.",
         start_date: "Oct 2026",
         resume: true,
         priority: 110,
@@ -125,7 +125,7 @@ export const open_source_projects: TProject[] = [
             "A small WordPress plugin for managing URL redirects, used in production on paystubhero.com. It stores them in WordPress's native options table, so it needs no extra database tables.",
         start_date: "Dec 2024",
         end_date: "Jan 2025",
-        resume: false,
+        resume: true,
         priority: 80,
     },
     {
