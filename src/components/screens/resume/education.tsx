@@ -10,7 +10,10 @@ export const Education = () => {
             <Heading>Education</Heading>
             <div className="space-y-2">
                 {educations.map((edu, index) => (
-                    <div key={index} className="break-inside-avoid border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700">
+                    <div
+                        key={index}
+                        className="break-inside-avoid border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700"
+                    >
                         <a
                             href={edu.institution.link}
                             target="_blank"

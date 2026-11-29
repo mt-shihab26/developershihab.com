@@ -71,7 +71,16 @@ export const personal_projects: TProject[] = [
         name: "Pingr",
         source: "https://github.com/mt-shihab26/pingr",
         preview: "https://pingr.developershihab.com",
-        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Laravel Reverb", "Tailwind CSS", "shadcn/ui"],
+        technologies: [
+            "Laravel",
+            "React",
+            "PHP",
+            "TypeScript",
+            "Inertia.js",
+            "Laravel Reverb",
+            "Tailwind CSS",
+            "shadcn/ui",
+        ],
         description:
             "An uptime monitoring app with public status pages, built with Laravel and React. Queued jobs check sites on a schedule, a live dashboard updates over Reverb, and teams get alerts by email, Slack, or webhook.",
         start_date: "Oct 2026",

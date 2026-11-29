@@ -9,7 +9,10 @@ export const Contributions = () => {
             <Heading>Open Source Contributions</Heading>
             <div className="space-y-2">
                 {contributions.map(({ repo, repo_url, prs }) => (
-                    <div key={repo} className="break-inside-avoid border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700">
+                    <div
+                        key={repo}
+                        className="break-inside-avoid border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700"
+                    >
                         <h3 className="font-bold">{repo}</h3>
                         <a
                             href={repo_url}

@@ -18,8 +18,8 @@ export const Summary = () => {
                     <span className="font-semibold">
                         PHP, Laravel, JavaScript/TypeScript, React, Tailwind CSS, and WordPress
                     </span>{" "}
-                    and own features end to end, from the database schema and API to the UI and cloud deployment. I
-                    also build with AI coding agents such as Claude Code and Codex.
+                    and own features end to end, from the database schema and API to the UI and cloud deployment. I also
+                    build with AI coding agents such as Claude Code and Codex.
                 </div>
                 <div>
                     I started through competitive programming and have solved{" "}
