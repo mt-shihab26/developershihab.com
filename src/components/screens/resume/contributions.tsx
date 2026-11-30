@@ -13,14 +13,13 @@ export const Contributions = () => {
                         key={repo}
                         className="break-inside-avoid border-b border-gray-200 pb-2 last:border-b-0 dark:border-gray-700"
                     >
-                        <h3 className="font-bold">{repo}</h3>
                         <a
                             href={repo_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="block underline decoration-gray-400"
+                            className="block font-bold underline decoration-gray-400"
                         >
-                            {repo_url.split("//")[1]}
+                            {repo}
                         </a>
                         <div className="mt-1 space-y-0.5">
                             {prs.map(contribution => (
