@@ -14,7 +14,7 @@ export const experiences: TExperience[] = [
                 title: "Software Engineer",
                 start_date: finnext_start,
                 description: [
-                    `Lead developer, with one designer, of [paystubhero.com](https://paystubhero.com), a SaaS for US and Canadian paystubs, W-2, 1099, and other tax documents, built from the first commit and launched in ${finnext_start.split(" ")[1]}.
+                    `Lead developer, with one designer, of [paystubhero.com](https://paystubhero.com), a SaaS that generates US and Canadian paystubs, tax forms, and business documents, built from the first commit and launched in ${finnext_start.split(" ")[1]}.
   - Run it in production with a **4.7-star Google rating** and **5,000+ documents a month**, across **~201K lines of code** and **4,500+ commits**, on Redis queues with Horizon and S3 storage.
   - Made Stripe order fulfillment (Laravel Cashier) run **exactly once** with an atomic database claim, so webhook and thank-you page races can't double-fulfill an order and failed email deliveries retry safely.
   - Cut PDF generation from **~5s to ~800ms** per document by keeping one headless Chrome process warm and reusing it across orders instead of launching a browser per document.
@@ -49,7 +49,7 @@ export const experiences: TExperience[] = [
         },
         positions: [
             {
-                title: "Software Engineer Intern (Diploma Industrial Attachment)",
+                title: "Software Engineer Intern (Industrial Attachment, required for the diploma)",
                 start_date: "Jun 2024",
                 end_date: "Sep 2024",
                 description: [

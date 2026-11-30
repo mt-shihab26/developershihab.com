@@ -11,7 +11,6 @@ import {
     MySQL,
     NeoVim,
     NodeJs,
-    OpenAI,
     PHP,
     React,
     ShadcnUI,
@@ -162,11 +161,6 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 title: "DigitalOcean",
                 href: "https://digitalocean.com",
                 icon: DigitalOcean,
-            },
-            {
-                title: "OpenAI API",
-                href: "https://platform.openai.com",
-                icon: OpenAI,
             },
             {
                 title: "Facebook API",
