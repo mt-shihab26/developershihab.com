@@ -17,7 +17,7 @@ export const Skills = () => {
                                 .map((skill, index) => (
                                     <li key={index}>
                                         {skill.resume_title ?? skill.title}
-                                        {skill.since && !skill.resume_hide_since && (
+                                        {skill.since && (
                                             <span className="ml-1 text-[10px]">
                                                 ({dateFormatYearCount(dateCountYearsSince(skill.since))})
                                             </span>

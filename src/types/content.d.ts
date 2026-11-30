@@ -56,9 +56,7 @@ export type TSkill = {
     title: string;
     href: string;
     since?: string;
-    level?: "Advanced" | "Intermediate" | "Basic";
     icon?: ((props: DeveloperIconProps) => ReactElement) | ((props: { className?: string }) => unknown);
     resume_title?: string;
     resume_disable?: boolean;
-    resume_hide_since?: boolean;
 };
