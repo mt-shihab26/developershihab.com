@@ -104,6 +104,7 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 title: "shadcn/ui",
                 href: "https://ui.shadcn.com/",
                 since: "Jan 2024",
+                resume_hide_since: true,
                 level: "Advanced",
                 icon: ShadcnUI,
             },
