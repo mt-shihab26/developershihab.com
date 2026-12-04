@@ -48,27 +48,25 @@ import BoxTitle from "@/components/ui/box-title.astro";
                             </a>
                             <span class="text-sm text-muted-foreground">
                                 — {contribution.description}
-                                {
-                                    contribution.closed && (
-                                        <span class="italic">
-                                            (closed
-                                            {contribution.upstream_url && (
-                                                <>
-                                                    ,{" "}
-                                                    <a
-                                                        href={contribution.upstream_url}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        class="underline underline-offset-4"
-                                                    >
-                                                        resolved upstream
-                                                    </a>
-                                                </>
-                                            )}
-                                            )
-                                        </span>
-                                    )
-                                }
+                                {contribution.closed && (
+                                    <span class="italic">
+                                        (closed
+                                        {contribution.upstream_url && (
+                                            <>
+                                                ,{" "}
+                                                <a
+                                                    href={contribution.upstream_url}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    class="underline underline-offset-4"
+                                                >
+                                                    resolved upstream
+                                                </a>
+                                            </>
+                                        )}
+                                        )
+                                    </span>
+                                )}
                             </span>
                         </div>
                     ))}

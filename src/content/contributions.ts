@@ -64,7 +64,8 @@ export const contributions: TContributionGroup[] = [
                 pr_url: "https://github.com/laravel/rust/pull/144",
                 description: "Worked around rust-analyzer E0583 false positives for migration modules",
                 closed: true,
-                upstream_url: "https://github.com/laravel/rust-framework/commit/3056676606216513a1e74292c9f072ffb1e806d7",
+                upstream_url:
+                    "https://github.com/laravel/rust-framework/commit/3056676606216513a1e74292c9f072ffb1e806d7",
             },
         ],
     },
