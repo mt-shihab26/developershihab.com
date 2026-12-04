@@ -4,7 +4,7 @@ import { getExperienceYears } from "@/content/experiences";
 import { Heading } from "./heading";
 
 export const Summary = () => {
-    const mergedPrs = contributions.reduce((count, group) => count + group.prs.length, 0);
+    const mergedPrs = contributions.reduce((count, group) => count + group.prs.filter(pr => !pr.closed).length, 0);
 
     return (
         <section>
