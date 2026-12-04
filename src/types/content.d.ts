@@ -29,6 +29,8 @@ export type TPullRequest = {
     pr: string;
     pr_url: string;
     description: string;
+    closed?: boolean;
+    upstream_url?: string;
 };
 
 export type TContributionGroup = {

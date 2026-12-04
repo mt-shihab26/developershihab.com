@@ -33,7 +33,28 @@ export const Contributions = () => {
                                     >
                                         {contribution.pr}
                                     </a>
-                                    <span className="ml-1 text-[10px]">{contribution.description}</span>
+                                    <span className="ml-1 text-[10px]">
+                                        {contribution.description}
+                                        {contribution.closed && (
+                                            <span className="ml-1 text-gray-500 dark:text-gray-400">
+                                                (closed
+                                                {contribution.upstream_url && (
+                                                    <>
+                                                        ,{" "}
+                                                        <a
+                                                            href={contribution.upstream_url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="underline decoration-gray-400"
+                                                        >
+                                                            resolved upstream
+                                                        </a>
+                                                    </>
+                                                )}
+                                                )
+                                            </span>
+                                        )}
+                                    </span>
                                 </div>
                             ))}
                         </div>
