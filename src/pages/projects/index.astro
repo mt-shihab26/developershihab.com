@@ -4,7 +4,9 @@ import { project_categories } from "@/content/projects";
 import { getProjectsByCategory } from "@/content/projects";
 
 import PageLayout from "@/components/layouts/page-layout.astro";
+import Contributions from "@/components/screens/home/contributions.astro";
 import ProjectsList from "@/components/screens/projects/projects-list.astro";
+import Pattern from "@/components/ui/pattern.astro";
 import SectionNav from "@/components/ui/section-nav.astro";
 
 const { client, tools, personal } = getProjectsByCategory();
@@ -14,9 +16,12 @@ const sections = [
     { id: "personal-projects", label: project_categories.personal, projects: personal },
     { id: "tools-projects", label: project_categories.tools, projects: tools },
 ].filter(section => section.projects.length > 0);
+
+const nav_sections = [...sections, { id: "open-source-contributions", label: "Open Source Contributions" }];
+
 export const meta = {
     title: "My Projects",
-    description: "Client projects, personal projects, and tools I have built.",
+    description: "Client projects, personal projects, and tools I have built, and my open source contributions.",
 };
 ---
 
@@ -26,5 +31,9 @@ export const meta = {
             <ProjectsList title={section.label} projects={section.projects} />
         </div>
     ))}
-    <SectionNav sections={sections} />
+    <Pattern />
+    <div id="open-source-contributions" class="scroll-mt-12">
+        <Contributions />
+    </div>
+    <SectionNav sections={nav_sections} />
 </PageLayout>
