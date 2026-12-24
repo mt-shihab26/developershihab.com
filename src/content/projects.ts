@@ -149,7 +149,7 @@ export const tools_projects: TProject[] = [
         source: "https://github.com/mt-shihab26/quick-redirect-manager",
         technologies: ["PHP", "WordPress"],
         description:
-            "A WordPress plugin for URL redirects (used in production on paystubhero.com). Add the old and new URL, choose a 301 or 302 redirect, and it sends visitors to the right page for you.",
+            "A WordPress plugin for URL redirects (used in production on paystubhero.com). Add the old and new URL, and it redirects visitors for you.",
         start_date: "Dec 2024",
         end_date: "Jan 2025",
         resume: true,
