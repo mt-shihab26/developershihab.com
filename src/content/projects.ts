@@ -50,7 +50,7 @@ export const client_projects: TProject[] = [
             "QuickBooks API",
         ],
         description:
-            "A financial analysis SaaS for small businesses and accountants. It syncs QuickBooks Online or Excel/CSV data, tracks 51 KPIs against targets, and generates PDF and Excel reports. Its AI assistant uses read-only tools scoped to one company, so it answers from that company's real figures.",
+            "A financial analysis SaaS for small businesses and accountants. It syncs QuickBooks Online or Excel/CSV data, tracks 51 KPIs against targets, generates PDF and Excel reports, and answers questions about the numbers with an AI assistant.",
         start_date: "Aug 2026",
         resume: true,
         priority: 95,
@@ -61,7 +61,7 @@ export const client_projects: TProject[] = [
         preview: "https://practicescope.com",
         technologies: ["Go", "PocketBase", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Stripe"],
         description:
-            "An AI-powered acquisition analysis SaaS for dentists buying a practice. AI extracts 50+ fields from a P&L or tax return, the app benchmarks 30+ metrics, and buyers pay through Stripe for a personalized acquisition playbook. OpenAI and Anthropic sit behind one Go interface, so switching providers is a config change.",
+            "An AI-powered acquisition analysis SaaS for dentists buying a practice. AI extracts 50+ fields from a P&L or tax return, the app benchmarks 30+ metrics, and buyers pay through Stripe for a personalized acquisition playbook.",
         start_date: "Jan 2025",
         resume: true,
         priority: 90,
@@ -76,7 +76,7 @@ export const personal_projects: TProject[] = [
         preview: "https://kosh.developershihab.com",
         technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "shadcn/ui", "SQLite"],
         description:
-            "A personal finance tracker for multi-currency accounts, transfers, split and recurring transactions, budgets with alerts, reports, etc. Money totals use exact decimal arithmetic, and CSV imports detect duplicates and run as queued jobs in a single database transaction, so a failed import leaves nothing behind.",
+            "Kosh is a personal finance tracker. Write down your money as it moves, and it keeps the balances, budgets, reports, etc. for you.",
         start_date: "Dec 2026",
         resume: true,
         priority: 120,
@@ -138,7 +138,7 @@ export const tools_projects: TProject[] = [
         source: "https://github.com/mt-shihab26/orivo",
         technologies: ["Go", "raylib", "Todoist API"],
         description:
-            "A desktop Pomodoro timer written in Go with raylib that I use every day. It syncs todos with Todoist, logs work sessions back to each task, and ships for x86_64 and ARM64 Linux through GitHub Actions, with 100+ Go tests.",
+            "Orivo is a desktop Pomodoro timer. Pick a task from Todoist, focus on it, and it logs the time you worked back to the task for you.",
         start_date: "Mar 2026",
         resume: true,
         priority: 100,
