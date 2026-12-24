@@ -3,9 +3,9 @@ import type { TProject } from "@/types/content";
 import { dateCompareDesc } from "@/lib/dates";
 
 export const project_categories = {
-    professional: "Production SaaS Products",
-    personal: "Side Projects",
-    open_source: "Open Source Tools & Plugins",
+    professional: "Client Projects",
+    personal: "Personal Projects",
+    open_source: "Tools Projects",
 } as const;
 
 export const professional_projects: TProject[] = [
@@ -67,6 +67,18 @@ export const professional_projects: TProject[] = [
 
 export const personal_projects: TProject[] = [
     {
+        slug: "kosh",
+        name: "Kosh",
+        source: "https://github.com/mt-shihab26/kosh",
+        preview: "https://kosh.developershihab.com",
+        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "SQLite"],
+        description:
+            "A personal finance tracker built with Laravel and React. It handles multi-currency accounts, transfers, split and recurring transactions, budgets with alerts, reports, and CSV import with duplicate detection.",
+        start_date: "Dec 2026",
+        resume: true,
+        priority: 120,
+    },
+    {
         slug: "pingr",
         name: "Pingr",
         source: "https://github.com/mt-shihab26/pingr",
@@ -86,6 +98,7 @@ export const personal_projects: TProject[] = [
         start_date: "Oct 2026",
         resume: true,
         priority: 110,
+        draft: true,
     },
     {
         slug: "rawdo",
@@ -98,6 +111,7 @@ export const personal_projects: TProject[] = [
         start_date: "Aug 2026",
         resume: false,
         priority: 100,
+        draft: true,
     },
     {
         slug: "strokr",
@@ -110,6 +124,7 @@ export const personal_projects: TProject[] = [
         start_date: "Oct 2026",
         resume: true,
         priority: 70,
+        draft: true,
     },
 ];
 
@@ -158,7 +173,7 @@ export const getProject = (slug?: string): TProject | undefined =>
 
 const publish = (list: TProject[]): TProject[] =>
     list
-        .filter(project => !project.draft)
+        .filter(project => project.resume && !project.draft)
         .sort((a, b) => {
             const priorityA = a.priority ?? 0;
             const priorityB = b.priority ?? 0;
@@ -173,13 +188,3 @@ export const getProjectsByCategory = () => ({
     personal: publish(personal_projects),
     open_source: publish(open_source_projects),
 });
-
-export const getResumeProjectsByCategory = () => {
-    const onResume = (list: TProject[]) => publish(list).filter(project => project.resume);
-
-    return {
-        professional: onResume(professional_projects),
-        personal: onResume(personal_projects),
-        open_source: onResume(open_source_projects),
-    };
-};

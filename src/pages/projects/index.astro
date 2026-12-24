@@ -10,13 +10,13 @@ import SectionNav from "@/components/ui/section-nav.astro";
 const { professional, open_source, personal } = getProjectsByCategory();
 
 const sections = [
-    { id: "production-saas-products", label: project_categories.professional, projects: professional },
-    { id: "side-projects", label: project_categories.personal, projects: personal },
-    { id: "open-source-tools-and-plugins", label: project_categories.open_source, projects: open_source },
+    { id: "client-projects", label: project_categories.professional, projects: professional },
+    { id: "personal-projects", label: project_categories.personal, projects: personal },
+    { id: "tools-projects", label: project_categories.open_source, projects: open_source },
 ].filter(section => section.projects.length > 0);
 export const meta = {
     title: "My Projects",
-    description: "Production SaaS products, side projects, and open source tools I have built.",
+    description: "Client projects, personal projects, and tools I have built.",
 };
 ---
 
