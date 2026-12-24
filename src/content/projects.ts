@@ -3,12 +3,12 @@ import type { TProject } from "@/types/content";
 import { dateCompareDesc } from "@/lib/dates";
 
 export const project_categories = {
-    professional: "Client Projects",
+    client: "Client Projects",
     personal: "Personal Projects",
-    open_source: "Tools Projects",
+    tools: "Tools Projects",
 } as const;
 
-export const professional_projects: TProject[] = [
+export const client_projects: TProject[] = [
     {
         slug: "paystubhero",
         name: "PaystubHero",
@@ -71,9 +71,9 @@ export const personal_projects: TProject[] = [
         name: "Kosh",
         source: "https://github.com/mt-shihab26/kosh",
         preview: "https://kosh.developershihab.com",
-        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "SQLite"],
+        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "shadcn/ui", "SQLite"],
         description:
-            "A personal finance tracker built with Laravel and React. It handles multi-currency accounts, transfers, split and recurring transactions, budgets with alerts, reports, and CSV import with duplicate detection.",
+            "A personal finance tracker built with Laravel and React. It handles multi-currency accounts, transfers, split and recurring transactions, budgets with alerts, reports, CSV import with duplicate detection, etc.",
         start_date: "Dec 2026",
         resume: true,
         priority: 120,
@@ -128,7 +128,7 @@ export const personal_projects: TProject[] = [
     },
 ];
 
-export const open_source_projects: TProject[] = [
+export const tools_projects: TProject[] = [
     {
         slug: "orivo",
         name: "Orivo",
@@ -166,7 +166,7 @@ export const open_source_projects: TProject[] = [
     },
 ];
 
-const all_projects = [...professional_projects, ...personal_projects, ...open_source_projects];
+const all_projects = [...client_projects, ...personal_projects, ...tools_projects];
 
 export const getProject = (slug?: string): TProject | undefined =>
     slug ? all_projects.find(project => project.slug === slug) : undefined;
@@ -184,7 +184,7 @@ const publish = (list: TProject[]): TProject[] =>
         });
 
 export const getProjectsByCategory = () => ({
-    professional: publish(professional_projects),
+    client: publish(client_projects),
     personal: publish(personal_projects),
-    open_source: publish(open_source_projects),
+    tools: publish(tools_projects),
 });

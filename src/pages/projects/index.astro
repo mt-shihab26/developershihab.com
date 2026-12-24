@@ -7,12 +7,12 @@ import PageLayout from "@/components/layouts/page-layout.astro";
 import ProjectsList from "@/components/screens/projects/projects-list.astro";
 import SectionNav from "@/components/ui/section-nav.astro";
 
-const { professional, open_source, personal } = getProjectsByCategory();
+const { client, tools, personal } = getProjectsByCategory();
 
 const sections = [
-    { id: "client-projects", label: project_categories.professional, projects: professional },
+    { id: "client-projects", label: project_categories.client, projects: client },
     { id: "personal-projects", label: project_categories.personal, projects: personal },
-    { id: "tools-projects", label: project_categories.open_source, projects: open_source },
+    { id: "tools-projects", label: project_categories.tools, projects: tools },
 ].filter(section => section.projects.length > 0);
 export const meta = {
     title: "My Projects",

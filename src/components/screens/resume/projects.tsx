@@ -74,14 +74,14 @@ const ProjectGroup = ({ title, projects }: { title: string; projects: TProject[]
 };
 
 export const Projects = () => {
-    const { professional, open_source, personal } = getProjectsByCategory();
+    const { client, tools, personal } = getProjectsByCategory();
 
     return (
         <section className="space-y-2">
             <Heading>Projects</Heading>
-            <ProjectGroup title={project_categories.professional} projects={professional} />
+            <ProjectGroup title={project_categories.client} projects={client} />
             <ProjectGroup title={project_categories.personal} projects={personal} />
-            <ProjectGroup title={project_categories.open_source} projects={open_source} />
+            <ProjectGroup title={project_categories.tools} projects={tools} />
         </section>
     );
 };
