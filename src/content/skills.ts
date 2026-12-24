@@ -12,10 +12,13 @@ import {
     NeoVim,
     NodeJs,
     PHP,
+    PostgreSQL,
     React,
+    Redis,
     ShadcnUI,
     TailwindCSS,
     TypeScript,
+    Vitest,
     VueJs,
     WordPress,
 } from "developer-icons";
@@ -126,6 +129,25 @@ export const skills: { label: string; items: TSkill[] }[] = [
                 title: "MySQL",
                 href: "https://www.mysql.com",
                 icon: MySQL,
+            },
+            {
+                title: "PostgreSQL",
+                href: "https://www.postgresql.org",
+                icon: PostgreSQL,
+            },
+            {
+                title: "Redis",
+                href: "https://redis.io",
+                icon: Redis,
+            },
+            {
+                title: "Pest",
+                href: "https://pestphp.com",
+            },
+            {
+                title: "Vitest",
+                href: "https://vitest.dev",
+                icon: Vitest,
             },
             {
                 title: "Linux",

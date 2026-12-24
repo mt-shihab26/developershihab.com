@@ -41,11 +41,13 @@ export const meta = {
                 const fit = () => {
                     const scale = Math.min(1, frame.clientWidth / page.offsetWidth);
                     page.style.transform = scale < 1 ? `scale(${scale})` : "";
-                    frame.style.height = `${page.offsetHeight * scale}px`;
+                    frame.style.height = scale < 1 ? `${page.offsetHeight * scale}px` : "";
                 };
 
                 fit();
-                new ResizeObserver(fit).observe(frame);
+                const observer = new ResizeObserver(fit);
+                observer.observe(frame);
+                observer.observe(page);
             })();
         </script>
     </div>
