@@ -76,7 +76,7 @@ export const personal_projects: TProject[] = [
         preview: "https://kosh.developershihab.com",
         technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "shadcn/ui", "SQLite"],
         description:
-            "Kosh is a personal finance tracker. Write down your money as it moves, and it keeps the balances, budgets, reports, etc. for you.",
+            "A personal finance tracker (that I use every day). Write down your money as it moves, and it keeps the balances, budgets, reports, etc. for you.",
         start_date: "Dec 2026",
         resume: true,
         priority: 120,
@@ -138,7 +138,7 @@ export const tools_projects: TProject[] = [
         source: "https://github.com/mt-shihab26/orivo",
         technologies: ["Go", "raylib", "Todoist API"],
         description:
-            "Orivo is a desktop Pomodoro timer. Pick a task from Todoist, focus on it, and it logs the time you worked back to the task for you.",
+            "A desktop Pomodoro timer (that I use every day). Pick a task from Todoist, focus on it, and it logs the time you worked back to the task for you.",
         start_date: "Mar 2026",
         resume: true,
         priority: 100,
@@ -149,7 +149,7 @@ export const tools_projects: TProject[] = [
         source: "https://github.com/mt-shihab26/quick-redirect-manager",
         technologies: ["PHP", "WordPress"],
         description:
-            "A WordPress plugin for managing 301 and 302 redirects, used in production on paystubhero.com. It stores them in WordPress's native options table, so it needs no extra database tables.",
+            "A WordPress plugin for URL redirects (used in production on paystubhero.com). Add the old and new URL, choose a 301 or 302 redirect, and it sends visitors to the right page for you.",
         start_date: "Dec 2024",
         end_date: "Jan 2025",
         resume: true,
