@@ -1,7 +1,7 @@
 import type { TProject } from "@/types/content";
 
 import { website } from "@/content/information";
-import { project_categories, getResumeProjectsByCategory } from "@/content/projects";
+import { project_categories, getProjectsByCategory } from "@/content/projects";
 import { separator } from "@/lib/utils";
 
 import { Code2 } from "lucide-react";
@@ -74,14 +74,14 @@ const ProjectGroup = ({ title, projects }: { title: string; projects: TProject[]
 };
 
 export const Projects = () => {
-    const { professional, open_source, personal } = getResumeProjectsByCategory();
+    const { client, tools, personal } = getProjectsByCategory();
 
     return (
         <section className="space-y-2">
             <Heading>Projects</Heading>
-            <ProjectGroup title={project_categories.professional} projects={professional} />
+            <ProjectGroup title={project_categories.client} projects={client} />
             <ProjectGroup title={project_categories.personal} projects={personal} />
-            <ProjectGroup title={project_categories.open_source} projects={open_source} />
+            <ProjectGroup title={project_categories.tools} projects={tools} />
         </section>
     );
 };

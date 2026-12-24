@@ -14,12 +14,13 @@ export const Summary = () => {
                     <span className="font-semibold">Software Engineer</span> with{" "}
                     <span className="font-semibold">{getExperienceYears()}+ years of professional experience</span> in{" "}
                     <span className="font-semibold">full-stack web development</span>, building SaaS products from the
-                    first commit and running them in production for paying customers. I work mainly with{" "}
+                    first commit and running them in production for paying customers. Lead developer of a SaaS that
+                    generates <span className="font-semibold">5,000+ documents a month</span>. I work mainly with{" "}
                     <span className="font-semibold">
-                        PHP, Laravel, JavaScript/TypeScript, React, Tailwind CSS, and WordPress
+                        PHP, Laravel, JavaScript/TypeScript, React, MySQL, PostgreSQL, Tailwind CSS, and WordPress
                     </span>{" "}
-                    and own features end to end, from the database schema and API to the UI and cloud deployment. I also
-                    build with AI coding agents such as Claude Code and Codex.
+                    and own features end to end, from the database schema and API to the UI, automated tests, and cloud
+                    deployment. I also build with AI coding agents such as Claude Code and Codex.
                 </div>
                 <div>
                     I started through competitive programming and have solved{" "}

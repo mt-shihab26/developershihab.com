@@ -3,12 +3,12 @@ import type { TProject } from "@/types/content";
 import { dateCompareDesc } from "@/lib/dates";
 
 export const project_categories = {
-    professional: "Production SaaS Products",
-    personal: "Side Projects",
-    open_source: "Open Source Tools & Plugins",
+    client: "Client Projects",
+    personal: "Personal Projects",
+    tools: "Tools Projects",
 } as const;
 
-export const professional_projects: TProject[] = [
+export const client_projects: TProject[] = [
     {
         slug: "paystubhero",
         name: "PaystubHero",
@@ -22,12 +22,14 @@ export const professional_projects: TProject[] = [
             "Inertia.js",
             "Tailwind CSS",
             "shadcn/ui",
+            "MySQL",
+            "Redis",
             "Stripe",
             "Headless Chrome",
             "mPDF",
         ],
         description:
-            "A SaaS application that generates US and Canadian paystubs, tax forms (W-2, W-9, 1099-NEC, 1099-MISC, Schedule C), and business documents such as offer letters and invoices.",
+            "A SaaS that generates US and Canadian paystubs, tax forms (W-2, W-9, 1099-NEC, 1099-MISC, Schedule C), offer letters, and invoices. It calculates taxes and year-to-date totals automatically, takes payment through Stripe, and delivers PDFs by download or email.",
         start_date: "May 2023",
         resume: true,
         priority: 100,
@@ -44,10 +46,11 @@ export const professional_projects: TProject[] = [
             "Inertia.js",
             "Tailwind CSS",
             "shadcn/ui",
+            "PostgreSQL",
             "QuickBooks API",
         ],
         description:
-            "A financial analysis SaaS for small businesses and accountants. It syncs QuickBooks Online or Excel/CSV data, tracks 51 KPIs against targets, and generates PDF and Excel reports. An AI assistant answers questions from the company's data.",
+            "A financial analysis SaaS for small businesses and accountants. It syncs QuickBooks Online or Excel/CSV data, tracks 51 KPIs against targets, generates PDF and Excel reports, and answers questions about the numbers with an AI assistant.",
         start_date: "Aug 2026",
         resume: true,
         priority: 95,
@@ -58,7 +61,7 @@ export const professional_projects: TProject[] = [
         preview: "https://practicescope.com",
         technologies: ["Go", "PocketBase", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Stripe"],
         description:
-            "An AI-powered acquisition analysis SaaS for dentists buying a practice. AI extracts 50+ fields from a P&L or tax return, benchmarks 30+ metrics, and sells a personalized acquisition playbook through Stripe. Built with Go and PocketBase.",
+            "An AI-powered acquisition analysis SaaS for dentists buying a practice. AI extracts 50+ fields from a P&L or tax return, the app benchmarks 30+ metrics, and buyers pay through Stripe for a personalized acquisition playbook.",
         start_date: "Jan 2025",
         resume: true,
         priority: 90,
@@ -66,6 +69,18 @@ export const professional_projects: TProject[] = [
 ];
 
 export const personal_projects: TProject[] = [
+    {
+        slug: "kosh",
+        name: "Kosh",
+        source: "https://github.com/mt-shihab26/kosh",
+        preview: "https://kosh.developershihab.com",
+        technologies: ["Laravel", "React", "PHP", "TypeScript", "Inertia.js", "Tailwind CSS", "shadcn/ui", "SQLite"],
+        description:
+            "A personal finance tracker (that I use every day). Write down your money as it moves, and it keeps the balances, budgets, reports, etc. for you.",
+        start_date: "Dec 2026",
+        resume: true,
+        priority: 120,
+    },
     {
         slug: "pingr",
         name: "Pingr",
@@ -86,6 +101,7 @@ export const personal_projects: TProject[] = [
         start_date: "Oct 2026",
         resume: true,
         priority: 110,
+        draft: true,
     },
     {
         slug: "rawdo",
@@ -98,6 +114,7 @@ export const personal_projects: TProject[] = [
         start_date: "Aug 2026",
         resume: false,
         priority: 100,
+        draft: true,
     },
     {
         slug: "strokr",
@@ -110,17 +127,18 @@ export const personal_projects: TProject[] = [
         start_date: "Oct 2026",
         resume: true,
         priority: 70,
+        draft: true,
     },
 ];
 
-export const open_source_projects: TProject[] = [
+export const tools_projects: TProject[] = [
     {
         slug: "orivo",
         name: "Orivo",
         source: "https://github.com/mt-shihab26/orivo",
         technologies: ["Go", "raylib", "Todoist API"],
         description:
-            "A desktop Pomodoro timer written in Go with raylib that I use every day. It syncs todos with Todoist and logs work sessions back to each task.",
+            "A desktop Pomodoro timer (that I use every day). Pick a task from Todoist, focus on it, and it logs the time you worked back to the task for you.",
         start_date: "Mar 2026",
         resume: true,
         priority: 100,
@@ -131,7 +149,7 @@ export const open_source_projects: TProject[] = [
         source: "https://github.com/mt-shihab26/quick-redirect-manager",
         technologies: ["PHP", "WordPress"],
         description:
-            "A small WordPress plugin for managing URL redirects, used in production on paystubhero.com. It stores them in WordPress's native options table, so it needs no extra database tables.",
+            "A WordPress plugin for URL redirects (used in production on paystubhero.com). Add the old and new URL, and it redirects visitors for you.",
         start_date: "Dec 2024",
         end_date: "Jan 2025",
         resume: true,
@@ -151,14 +169,14 @@ export const open_source_projects: TProject[] = [
     },
 ];
 
-const all_projects = [...professional_projects, ...personal_projects, ...open_source_projects];
+const all_projects = [...client_projects, ...personal_projects, ...tools_projects];
 
 export const getProject = (slug?: string): TProject | undefined =>
     slug ? all_projects.find(project => project.slug === slug) : undefined;
 
 const publish = (list: TProject[]): TProject[] =>
     list
-        .filter(project => !project.draft)
+        .filter(project => project.resume && !project.draft)
         .sort((a, b) => {
             const priorityA = a.priority ?? 0;
             const priorityB = b.priority ?? 0;
@@ -169,17 +187,7 @@ const publish = (list: TProject[]): TProject[] =>
         });
 
 export const getProjectsByCategory = () => ({
-    professional: publish(professional_projects),
+    client: publish(client_projects),
     personal: publish(personal_projects),
-    open_source: publish(open_source_projects),
+    tools: publish(tools_projects),
 });
-
-export const getResumeProjectsByCategory = () => {
-    const onResume = (list: TProject[]) => publish(list).filter(project => project.resume);
-
-    return {
-        professional: onResume(professional_projects),
-        personal: onResume(personal_projects),
-        open_source: onResume(open_source_projects),
-    };
-};
