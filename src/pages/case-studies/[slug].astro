@@ -81,7 +81,9 @@ const { Content, headings } = await render(caseStudy);
                 )}
                 <div>
                     <p class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Case Study</p>
-                    <BoxTitle className="text-2xl !font-black md:text-3xl">{title}</BoxTitle>
+                    <BoxTitle as="h1" className="text-2xl !font-black md:text-3xl">
+                        {title}
+                    </BoxTitle>
                 </div>
             </div>
         </BoxHeader>

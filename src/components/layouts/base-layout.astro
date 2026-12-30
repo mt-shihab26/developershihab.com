@@ -16,12 +16,14 @@ interface Props {
     ogImage?: string;
     backLink?: string;
     backLabel?: string;
+    lang?: "bn" | "en";
+    article?: { title: string; published_at: Date; updated_at?: Date };
 }
 
-const { title, description, ogImage, backLink, backLabel = "Back link" } = Astro.props;
+const { title, description, ogImage, backLink, backLabel = "Back link", lang, article } = Astro.props;
 ---
 
-<SiteLayout title={`${title} - ${name}`} description={description} ogImage={ogImage}>
+<SiteLayout title={`${title} - ${name}`} description={description} ogImage={ogImage} lang={lang} article={article}>
     <SiteHeader />
     <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
         <Pattern className="h-14">

@@ -4,7 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { dev_to as devToProfile } from "@/content/information";
 import { getArticles } from "@/lib/content";
-import { formatCapitalized, formatReadingTime } from "@/lib/formats";
+import { formatCapitalized, formatReadingTime, getLanguage } from "@/lib/formats";
 import { separator } from "@/lib/utils";
 
 import ArticleTags from "@/components/screens/articles/article-tags.astro";
@@ -37,7 +37,14 @@ const { title, description, published_at, updated_at, dev_to, draft, category, t
 const { Content, headings } = await render(article);
 ---
 
-<BaseLayout title={title} description={description} ogImage={`/og/articles/${article.id}.png`} backLink="/articles">
+<BaseLayout
+    lang={getLanguage(title)}
+    article={{ title, published_at, updated_at }}
+    title={title}
+    description={description}
+    ogImage={`/og/articles/${article.id}.png`}
+    backLink="/articles"
+>
     <Box>
         <BoxHeader class="flex items-center justify-between text-sm !font-medium text-muted-foreground">
             <div>
@@ -57,7 +64,9 @@ const { Content, headings } = await render(article);
         </BoxHeader>
         <Pattern className="screen-line-after" />
         <BoxHeader>
-            <BoxTitle className="text-2xl !font-black md:text-3xl">{formatCapitalized(title)}</BoxTitle>
+            <BoxTitle as="h1" className="text-2xl !font-black md:text-3xl">
+                {formatCapitalized(title)}
+            </BoxTitle>
             <div class="mt-3">
                 <ArticleTags category={category} tags={tags} linked />
             </div>

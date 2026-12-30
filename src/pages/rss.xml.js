@@ -32,7 +32,7 @@ export async function GET(context) {
         title,
         description: desc,
         site: context.site,
-        trailingSlash: false,
+        trailingSlash: true,
         items,
         stylesheet: "/rss-styles.xsl",
     });

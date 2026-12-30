@@ -1,5 +1,6 @@
 ---
 import { getArticles, getSeries } from "@/lib/content";
+import { formatSlug } from "@/lib/formats";
 
 import ArticleList from "@/components/screens/articles/article-list.astro";
 
@@ -15,8 +16,8 @@ const articles = (await getArticles()).filter(article => article.data.series ===
 
 export const getMeta = (series: string) => {
     return {
-        title: series,
-        description: `Exploring the ${series} series, one article at a time.`,
+        title: formatSlug(series),
+        description: `Exploring the ${formatSlug(series)} series, one article at a time.`,
     };
 };
 
