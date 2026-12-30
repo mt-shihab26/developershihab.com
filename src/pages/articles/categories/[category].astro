@@ -1,7 +1,7 @@
 ---
 import { getArticles, getCategories } from "@/lib/content";
 
-import ArticleList from "@/components/ui/article-list.astro";
+import ArticleList from "@/components/screens/articles/article-list.astro";
 
 import PageLayout from "@/components/layouts/page-layout.astro";
 
@@ -16,7 +16,7 @@ const articles = (await getArticles()).filter(article => article.data.category =
 export const getMeta = (category: string) => {
     return {
         title: category,
-        description: `Exploring ${category} insights, lessons, and discoveries from my programming journey.`,
+        description: `Exploring ${category} insights, lessons, and discoveries.`,
     };
 };
 
