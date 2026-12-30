@@ -4,6 +4,7 @@ import { NotebookPen } from "lucide-react";
 import { formatReadingTime } from "@/lib/formats";
 import { separator } from "@/lib/utils";
 
+import ArticleTags from "@/components/ui/article-tags.astro";
 import DraftBadge from "@/components/ui/draft-badge.astro";
 import ListItem from "@/components/ui/list-item.astro";
 import Published from "@/components/ui/published.astro";
@@ -17,11 +18,7 @@ const { article } = Astro.props;
 
 <ListItem href={`/articles/${article.id}`} title={article.data.title}>
     <NotebookPen slot="icon" className="mx-5 size-5 shrink-0 text-muted-foreground" />
-    <ul class="flex flex-wrap items-center justify-start gap-x-4">
-        {article.data.tags.map(tag => (
-            <li class="text-xs font-semibold">#{tag}</li>
-        ))}
-    </ul>
+    <ArticleTags category={article.data.category} tags={article.data.tags} />
     <p class="text-xs text-foreground">
         {article.data.draft && <DraftBadge />}
         <Published pubDatetime={article.data.published_at} updatedDatetime={article.data.updated_at} />

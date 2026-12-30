@@ -7,6 +7,7 @@ import { getArticles } from "@/lib/content";
 import { formatCapitalized, formatReadingTime } from "@/lib/formats";
 import { separator } from "@/lib/utils";
 
+import ArticleTags from "@/components/ui/article-tags.astro";
 import BoxHeader from "@/components/ui/box-header.astro";
 import Box from "@/components/ui/box-index.astro";
 import BoxTitle from "@/components/ui/box-title.astro";
@@ -31,7 +32,7 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { title, description, published_at, updated_at, dev_to, draft } = article.data;
+const { title, description, published_at, updated_at, dev_to, draft, category, tags } = article.data;
 
 const { Content, headings } = await render(article);
 ---
@@ -57,6 +58,9 @@ const { Content, headings } = await render(article);
         <Pattern className="screen-line-after" />
         <BoxHeader>
             <BoxTitle className="text-2xl !font-black md:text-3xl">{formatCapitalized(title)}</BoxTitle>
+            <div class="mt-3">
+                <ArticleTags category={category} tags={tags} href={`/articles/categories/${category}`} />
+            </div>
         </BoxHeader>
         <Pattern />
     </Box>

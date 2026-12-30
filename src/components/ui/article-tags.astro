@@ -1,0 +1,35 @@
+---
+import { formatCapitalized } from "@/lib/formats";
+
+import Badge from "@/components/ui/badge.astro";
+
+interface Props {
+    category: string;
+    tags: string[];
+    href?: string;
+}
+
+const { category, tags, href } = Astro.props;
+
+const badge = "border-brand/40 bg-brand/10 font-semibold text-brand";
+---
+
+<div class="flex flex-wrap items-center justify-start gap-x-3 gap-y-1">
+    {href ? (
+        <a href={href} class="inline-flex">
+            <Badge className={`${badge} transition-colors duration-150 hover:bg-brand/20`}>
+                {formatCapitalized(category)}
+            </Badge>
+        </a>
+    ) : (
+        <Badge className={badge}>{formatCapitalized(category)}</Badge>
+    )}
+    <span aria-hidden="true" class="text-muted-foreground">
+        |
+    </span>
+    <ul class="flex flex-wrap items-center justify-start gap-x-4">
+        {tags.map(tag => (
+            <li class="text-xs font-semibold">#{tag}</li>
+        ))}
+    </ul>
+</div>
