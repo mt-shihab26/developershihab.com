@@ -8,7 +8,7 @@ tags: ["jvm", "kotlin", "programming"]
 description: Java Virtual Machines-এর জন্য একটি আধুনিক প্রোগ্রামিং ভাষা | Better Java
 ---
 
-কটলিন (Kotlin) একটি স্ট্যাটিকালি টাইপ করা মাল্টি-প্যারাডাইম প্রোগ্রামিং ল্যাঙ্গুয়েজ যা জাভা-এর একটি ভাল বিকল্প হিসাবে ডিজাইন করা হয়েছে।
+কোটলিন (Kotlin) একটি স্ট্যাটিকালি টাইপ করা মাল্টি-প্যারাডাইম প্রোগ্রামিং ল্যাঙ্গুয়েজ যা জাভা-এর একটি ভাল বিকল্প হিসাবে ডিজাইন করা হয়েছে।
 
 ## কোটলিনের মূল বৈশিষ্ট্য
 
@@ -16,10 +16,10 @@ description: Java Virtual Machines-এর জন্য একটি আধুন
 - আধুনিক ডেভেলপারদের পছন্দের সংক্ষিপ্ত সিনট্যাক্স
 - উন্নত ল্যাঙ্গুয়েজ ফিচার:
     - টাইপ ইনফারেন্স
-    - ফাংশনাল প্যার্টান
+    - ফাংশনাল প্যাটার্ন
     - নাল সেফটি
 
-> 2011 সালে Jetbrains দ্বারা ঘোষণা করা হয়েছিল এবং 2016 সালে এর প্রথম স্ট্যাবল ভার্শন প্রকাশ করা হয়।
+> 2011 সালে JetBrains দ্বারা ঘোষণা করা হয়েছিল এবং 2016 সালে এর প্রথম স্ট্যাবল ভার্শন প্রকাশ করা হয়।
 
 ## কোটলিনের ব্যবহার
 
@@ -57,7 +57,7 @@ class Humanoid {
 
 // extension function
 fun Humanoid.walk() {
-    println("waling ...")
+    println("walking ...")
 }
 ```
 
@@ -65,10 +65,10 @@ fun Humanoid.walk() {
 
 ```kotlin
 // first-class function
-fun double(x: Int) = x * 2;
+fun double(x: Int) = x * 2
 
 // anonymous lambda function
-var lambda: (Int) -> Int = {num -> double(num)}
+var lambda: (Int) -> Int = { num -> double(num) }
 ```
 
 ### ডেটা ক্লাস
@@ -76,9 +76,9 @@ var lambda: (Int) -> Int = {num -> double(num)}
 ```kotlin
 data class User(val name: String, val age: Int)
 
-val person = User("shihab", 19);
+val person = User("shihab", 19)
 
-val {name, age} = person;
+val (name, age) = person
 ```
 
 ## কোটলিনের প্রধান ফিচার
@@ -103,6 +103,6 @@ kotlinc hello.kt -include-runtime -d hello.jar
 
 ## উপসংহার
 
-এটাই ছিল কটলিন নিয়ে একটা ব্যাসিক ভূমিকা। কটলিন নিয়ে আরো জানার জন্য ভিজিট করুন: [kotlinlang.org](https://kotlinlang.org/)
+এটাই ছিল কোটলিন নিয়ে একটা বেসিক ভূমিকা। কোটলিন নিয়ে আরো জানার জন্য ভিজিট করুন: [kotlinlang.org](https://kotlinlang.org/)
 
 ধন্যবাদ :)
