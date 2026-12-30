@@ -10,19 +10,15 @@ interface Props {
 }
 
 const { category, tags, href } = Astro.props;
-
-const badge = "border-brand/40 bg-brand/10 font-semibold text-brand";
 ---
 
 <div class="flex flex-wrap items-center justify-start gap-x-3 gap-y-1">
     {href ? (
         <a href={href} class="inline-flex">
-            <Badge className={`${badge} transition-colors duration-150 hover:bg-brand/20`}>
-                {formatCapitalized(category)}
-            </Badge>
+            <Badge>{formatCapitalized(category)}</Badge>
         </a>
     ) : (
-        <Badge className={badge}>{formatCapitalized(category)}</Badge>
+        <Badge>{formatCapitalized(category)}</Badge>
     )}
     <span aria-hidden="true" class="text-muted-foreground">
         |
