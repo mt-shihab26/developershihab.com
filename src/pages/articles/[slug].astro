@@ -10,6 +10,7 @@ import { separator } from "@/lib/utils";
 import BoxHeader from "@/components/ui/box-header.astro";
 import Box from "@/components/ui/box-index.astro";
 import BoxTitle from "@/components/ui/box-title.astro";
+import DraftBadge from "@/components/ui/draft-badge.astro";
 import Pattern from "@/components/ui/pattern.astro";
 import Prose from "@/components/ui/prose.astro";
 import Published from "@/components/ui/published.astro";
@@ -30,7 +31,7 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { title, description, published_at, updated_at, dev_to } = article.data;
+const { title, description, published_at, updated_at, dev_to, draft } = article.data;
 
 const { Content, headings } = await render(article);
 ---
@@ -39,6 +40,7 @@ const { Content, headings } = await render(article);
     <Box>
         <BoxHeader class="flex items-center justify-between text-sm !font-medium text-muted-foreground">
             <div>
+                {draft && <DraftBadge />}
                 <Published pubDatetime={published_at} updatedDatetime={updated_at} />
                 {` ${separator} `}
                 {formatReadingTime(article.body)}
