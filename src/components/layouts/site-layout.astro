@@ -13,6 +13,8 @@ export interface Props {
     description?: string;
     ogImage?: string;
     page_type?: string;
+    lang?: "bn" | "en";
+    article?: { title: string; published_at: Date; updated_at?: Date };
     canonicalURL?: string;
 }
 
@@ -22,28 +24,42 @@ const {
     profile = website,
     description = desc,
     ogImage = "/og/home.png",
-    page_type = xPageType,
+    page_type = Astro.props.article ? "article" : xPageType,
+    lang = "en",
+    article,
     canonicalURL = new URL(Astro.url.pathname, Astro.url),
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site).toString();
 
-const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: `${title}`,
-    image: `${socialImageURL}`,
-    author: [
-        {
-            "@type": "Person",
-            name: `${author}`,
-            ...(profile && { url: profile }),
-        },
-    ],
-};
+const person = { "@type": "Person", name: author, url: profile };
+
+const structuredData = article
+    ? {
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          headline: article.title,
+          description,
+          image: socialImageURL,
+          url: canonicalURL,
+          inLanguage: lang,
+          datePublished: article.published_at.toISOString(),
+          dateModified: (article.updated_at ?? article.published_at).toISOString(),
+          author: [person],
+      }
+    : {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: title,
+          description,
+          image: socialImageURL,
+          url: canonicalURL,
+          inLanguage: lang,
+          author: [person],
+      };
 ---
 
-<html lang="en" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -63,7 +79,7 @@ const structuredData = {
 
         <meta property="og:type" content={page_type} />
         <meta property="og:site_name" content={name} />
-        <meta property="og:locale" content="en_US" />
+        <meta property="og:locale" content={lang === "bn" ? "bn_BD" : "en_US"} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={socialImageURL} />
@@ -100,7 +116,7 @@ const structuredData = {
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#080808" />
     </head>
-    <body class="relative min-h-screen overflow-x-hidden">
+    <body class="relative flex min-h-dvh flex-col overflow-x-hidden">
         <ProgressBar />
         <slot />
         <BackToTop />

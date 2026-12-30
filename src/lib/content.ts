@@ -5,7 +5,7 @@ import { getProject } from "@/content/projects";
 
 export const getArticles = async (): Promise<CollectionEntry<"articles">[]> => {
     const articles = await getCollection("articles", ({ data }) => {
-        return !data.draft;
+        return import.meta.env.DEV || !data.draft;
     });
 
     return articles.sort((a, b) => {
@@ -50,4 +50,12 @@ export const getSeries = (articles: CollectionEntry<"articles">[]): string[] => 
     });
 
     return [...new Set(series)];
+};
+
+export const getTags = (articles: CollectionEntry<"articles">[]): string[] => {
+    const tags = articles.flatMap(article => {
+        return article.data.tags;
+    });
+
+    return [...new Set(tags)];
 };

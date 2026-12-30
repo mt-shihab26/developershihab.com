@@ -2,15 +2,15 @@
 import type { GetStaticPaths } from "astro";
 
 import { post_per_page } from "@/content/information";
-import { getArticles, getCategories, getSeries } from "@/lib/content";
+import { getArticles, getCategories, getSeries /* , getTags */ } from "@/lib/content";
 
-import ArticleList from "@/components/ui/article-list.astro";
+import ArticleList from "@/components/screens/articles/article-list.astro";
+import LinkTag from "@/components/screens/articles/link-tag.astro";
+import Pagination from "@/components/screens/articles/pagination.astro";
 import BoxContent from "@/components/ui/box-content.astro";
 import BoxHeader from "@/components/ui/box-header.astro";
 import Box from "@/components/ui/box-index.astro";
 import BoxTitle from "@/components/ui/box-title.astro";
-import LinkTag from "@/components/ui/link-tag.astro";
-import Pagination from "@/components/ui/pagination.astro";
 import Pattern from "@/components/ui/pattern.astro";
 
 import PageLayout from "@/components/layouts/page-layout.astro";
@@ -26,11 +26,11 @@ const articles = await getArticles();
 const groups = [
     { title: "Series", path: "series", tags: getSeries(articles) },
     { title: "Categories", path: "categories", tags: getCategories(articles) },
+    // { title: "Tags", path: "tags", tags: getTags(articles) },
 ];
 export const meta = {
     title: "Articles",
-    description:
-        "Exploring programming, frontend, backend, and full-stack development deep dives, series, and hands-on insights.",
+    description: "Exploring insights, lessons, and discoveries on programming and beyond.",
 };
 ---
 
@@ -45,7 +45,7 @@ export const meta = {
                 <BoxContent>
                     <div class="flex flex-wrap items-center justify-start gap-x-4 gap-y-3">
                         {group.tags.map(tag => (
-                            <LinkTag href={`articles/${group.path}/${tag}`} tag={tag} />
+                            <LinkTag href={`/articles/${group.path}/${tag}`} tag={tag} />
                         ))}
                     </div>
                 </BoxContent>

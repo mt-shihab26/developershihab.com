@@ -21,7 +21,9 @@ const { title, description, backLink, ogImage } = Astro.props;
 <BaseLayout title={title} description={description} ogImage={ogImage} backLink={backLink}>
     <Box>
         <BoxHeader>
-            <BoxTitle className="text-2xl !font-black">{formatCapitalized(title)}</BoxTitle>
+            <BoxTitle as="h1" className="text-2xl !font-black">
+                {formatCapitalized(title)}
+            </BoxTitle>
         </BoxHeader>
         <BoxContent>{description}</BoxContent>
     </Box>

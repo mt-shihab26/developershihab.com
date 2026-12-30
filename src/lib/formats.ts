@@ -31,3 +31,11 @@ export const formatInitials = (fullName: string) => {
 
     return `${firstInitial}${lastInitial}`.toUpperCase();
 };
+
+export const getLanguage = (text: string): "bn" | "en" => {
+    return /[\u0980-\u09FF]/.test(text) ? "bn" : "en";
+};
+
+export const formatSlug = (slug: string): string => {
+    return slug.split("-").map(formatCapitalized).join(" ");
+};

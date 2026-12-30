@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 
 import { getPoems } from "@/lib/content";
 import { dateFormatDayMonthYear } from "@/lib/dates";
+import { getLanguage } from "@/lib/formats";
 import { getLineCount } from "@/lib/utils";
 
 import BoxContent from "@/components/ui/box-content.astro";
@@ -30,7 +31,13 @@ const title = poem.data.title;
 const body = poem.body?.trim() ?? "";
 ---
 
-<BaseLayout title={title} description={poem.data.description} ogImage={`/og/poems/${poem.id}.png`} backLink="/poems">
+<BaseLayout
+    lang={getLanguage(title)}
+    title={title}
+    description={poem.data.description}
+    ogImage={`/og/poems/${poem.id}.png`}
+    backLink="/poems"
+>
     <Box>
         <BoxHeader class="flex items-center justify-between text-sm !font-medium text-muted-foreground">
             <span>{dateFormatDayMonthYear(poem.data.published_at)}</span>
@@ -38,7 +45,9 @@ const body = poem.body?.trim() ?? "";
         </BoxHeader>
         <Pattern className="screen-line-after" />
         <BoxHeader>
-            <BoxTitle className="text-center text-2xl !font-black md:text-3xl">{title}</BoxTitle>
+            <BoxTitle as="h1" className="text-center text-2xl !font-black md:text-3xl">
+                {title}
+            </BoxTitle>
         </BoxHeader>
         <Pattern />
         <BoxContent className="py-10">

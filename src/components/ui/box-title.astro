@@ -1,11 +1,12 @@
 ---
 interface Props {
+    as?: "h1" | "h2";
     className?: string;
 }
 
-const { className } = Astro.props;
+const { as: Tag = "h2", className } = Astro.props;
 ---
 
-<h2 class:list={["text-2xl font-semibold", className]}>
+<Tag class:list={["text-2xl font-semibold", className]}>
     <slot />
-</h2>
+</Tag>
