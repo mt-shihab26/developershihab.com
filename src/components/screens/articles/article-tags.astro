@@ -15,7 +15,7 @@ const { category, tags, linked = false } = Astro.props;
 <div class="flex flex-wrap items-center justify-start gap-x-3 gap-y-1">
     {linked ? (
         <a href={`/articles/categories/${category}`} class="inline-flex">
-            <Badge>{formatCapitalized(category)}</Badge>
+            <Badge className="underline-offset-4 hover:underline">{formatCapitalized(category)}</Badge>
         </a>
     ) : (
         <Badge>{formatCapitalized(category)}</Badge>
