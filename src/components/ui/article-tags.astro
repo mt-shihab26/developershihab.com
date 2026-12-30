@@ -6,15 +6,15 @@ import Badge from "@/components/ui/badge.astro";
 interface Props {
     category: string;
     tags: string[];
-    href?: string;
+    linked?: boolean;
 }
 
-const { category, tags, href } = Astro.props;
+const { category, tags, linked = false } = Astro.props;
 ---
 
 <div class="flex flex-wrap items-center justify-start gap-x-3 gap-y-1">
-    {href ? (
-        <a href={href} class="inline-flex">
+    {linked ? (
+        <a href={`/articles/categories/${category}`} class="inline-flex">
             <Badge>{formatCapitalized(category)}</Badge>
         </a>
     ) : (
@@ -25,7 +25,15 @@ const { category, tags, href } = Astro.props;
     </span>
     <ul class="flex flex-wrap items-center justify-start gap-x-4">
         {tags.map(tag => (
-            <li class="text-xs font-semibold">#{tag}</li>
+            <li class="text-xs font-semibold">
+                {linked ? (
+                    <a href={`/articles/tags/${tag}`} class="underline-offset-4 hover:underline">
+                        #{tag}
+                    </a>
+                ) : (
+                    `#${tag}`
+                )}
+            </li>
         ))}
     </ul>
 </div>

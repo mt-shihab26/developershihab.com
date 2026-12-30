@@ -59,7 +59,7 @@ const { Content, headings } = await render(article);
         <BoxHeader>
             <BoxTitle className="text-2xl !font-black md:text-3xl">{formatCapitalized(title)}</BoxTitle>
             <div class="mt-3">
-                <ArticleTags category={category} tags={tags} href={`/articles/categories/${category}`} />
+                <ArticleTags category={category} tags={tags} linked />
             </div>
         </BoxHeader>
         <Pattern />

@@ -51,3 +51,11 @@ export const getSeries = (articles: CollectionEntry<"articles">[]): string[] => 
 
     return [...new Set(series)];
 };
+
+export const getTags = (articles: CollectionEntry<"articles">[]): string[] => {
+    const tags = articles.flatMap(article => {
+        return article.data.tags;
+    });
+
+    return [...new Set(tags)];
+};

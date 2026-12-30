@@ -5,6 +5,7 @@ import { OGImageRoute } from "astro-og-canvas";
 import { meta as articles } from "@/pages/articles/[...page].astro";
 import { getMeta as getCategoryMeta } from "@/pages/articles/categories/[category].astro";
 import { getMeta as getSeriesMeta } from "@/pages/articles/series/[series].astro";
+import { getMeta as getTagMeta } from "@/pages/articles/tags/[tag].astro";
 import { meta as caseStudies } from "@/pages/case-studies/index.astro";
 import { meta as contact } from "@/pages/contact.astro";
 import { meta as home } from "@/pages/index.astro";
@@ -35,6 +36,10 @@ for (const [path, list] of Object.entries(entries)) {
 
 for (const article of entries.articles) {
     pages[`articles/categories/${article.data.category}`] = getCategoryMeta(article.data.category);
+
+    for (const tag of article.data.tags) {
+        pages[`articles/tags/${tag}`] = getTagMeta(tag);
+    }
 
     if (article.data.series) {
         pages[`articles/series/${article.data.series}`] = getSeriesMeta(article.data.series);
