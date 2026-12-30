@@ -23,7 +23,7 @@ const { title, description, ogImage, backLink, backLabel = "Back link" } = Astro
 
 <SiteLayout title={`${title} - ${name}`} description={description} ogImage={ogImage}>
     <SiteHeader />
-    <main class="mx-auto min-h-screen max-w-3xl" aria-label="Main content">
+    <main class="mx-auto w-full max-w-3xl flex-1" aria-label="Main content">
         <Pattern className="h-14">
             <div class="z-1 mx-2 mt-auto flex w-full items-center justify-between">
                 {backLink && (
