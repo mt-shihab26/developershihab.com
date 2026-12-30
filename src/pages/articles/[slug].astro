@@ -4,9 +4,10 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { dev_to as devToProfile } from "@/content/information";
 import { getArticles } from "@/lib/content";
-import { formatCapitalized, formatReadingTime, getLanguage } from "@/lib/formats";
+import { formatCapitalized, formatReadingTime, formatSlug, getLanguage } from "@/lib/formats";
 import { separator } from "@/lib/utils";
 
+import ArticleList from "@/components/screens/articles/article-list.astro";
 import ArticleTags from "@/components/screens/articles/article-tags.astro";
 import DraftBadge from "@/components/screens/articles/draft-badge.astro";
 import BoxHeader from "@/components/ui/box-header.astro";
@@ -32,7 +33,11 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const { title, description, published_at, updated_at, dev_to, draft, category, tags } = article.data;
+const { title, description, published_at, updated_at, dev_to, draft, category, tags, series } = article.data;
+
+const related = (await getArticles())
+    .filter(({ id, data }) => series && data.series === series && id !== article.id)
+    .reverse();
 
 const { Content, headings } = await render(article);
 ---
@@ -52,6 +57,14 @@ const { Content, headings } = await render(article);
                 <Published pubDatetime={published_at} updatedDatetime={updated_at} />
                 {` ${separator} `}
                 {formatReadingTime(article.body)}
+                {series && (
+                    <>
+                        {` ${separator} `}Series:{" "}
+                        <a href={`/articles/series/${series}`} class="underline underline-offset-2">
+                            {formatSlug(series)}
+                        </a>
+                    </>
+                )}
             </div>
             {dev_to && (
                 <div class="flex space-x-1">
@@ -76,4 +89,5 @@ const { Content, headings } = await render(article);
     <Prose headings={headings}>
         <Content />
     </Prose>
+    {series && related.length > 0 && <ArticleList title={`More in ${formatSlug(series)}`} articles={related} />}
 </BaseLayout>
